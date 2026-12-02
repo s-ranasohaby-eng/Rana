@@ -1,0 +1,20 @@
+# Builds the Windows installer in the cloud - no setup on your computer.
+# 1) Put this folder in a new GitHub repository  2) open the Actions tab  3) run "Build Rana installer"  4) download the artifact.
+name: Build Rana installer
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install
+      - run: npm run dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Rana-Setup
+          path: dist/*.exe

@@ -1,0 +1,54 @@
+{
+  "name": "rana",
+  "productName": "Rana",
+  "version": "1.0.0",
+  "description": "Rana - an 8-bit desktop buddy",
+  "main": "boot.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-packager . Rana --platform=win32 --arch=x64 --icon=icon.ico --overwrite --out=dist --ignore=\"^/(dist|shots|tests|README\\.md|.*\\.py|sheet.*\\.html)\"",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "@electron/packager": "^18.3.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.rana.app",
+    "productName": "Rana",
+    "copyright": "Rana",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "*.js",
+      "*.html",
+      "*.json",
+      "*.png",
+      "*.ico",
+      "!dist/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.ico",
+      "artifactName": "Rana-Setup-${version}.exe"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Rana",
+      "runAfterFinish": true
+    }
+  },
+  "author": "Rana"
+}
