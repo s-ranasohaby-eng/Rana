@@ -7,7 +7,7 @@
   "scripts": {
     "start": "electron .",
     "pack": "electron-packager . Rana --platform=win32 --arch=x64 --icon=icon.ico --overwrite --out=dist --ignore=\"^/(dist|shots|tests|README\\.md|.*\\.py|sheet.*\\.html)\"",
-    "dist": "electron-builder --win nsis"
+   "dist": "electron-builder --win nsis --publish never"
   },
   "devDependencies": {
     "electron": "^33.0.0",
